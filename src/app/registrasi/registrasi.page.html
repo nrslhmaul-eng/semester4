@@ -1,0 +1,44 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Registrasi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Daftar Akun</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <h2>Daftar Akun</h2>
+    <div class="glass-card">
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="email" placeholder="Email Baru" [(ngModel)]="email"></ion-input>
+      </ion-item>
+      <ion-item lines="none" class="custom-input">
+        <ion-input type="password" placeholder="Password Baru" [(ngModel)]="password"></ion-input>
+      </ion-item>
+        <ion-item lines="none" class="custom-input ion-margin-top">
+          <ion-icon name="help-circle-outline" slot="start"></ion-icon>
+          <ion-select label="Pertanyaan Keamanan" label-placement="stacked" [(ngModel)]="pertanyaan"
+            placeholder="Pilih Pertanyaan">
+            <ion-select-option value="nama_ibu">Siapa nama ibu kandung Anda?</ion-select-option>
+            <ion-select-option value="hobi">Apa hobi favorit Anda?</ion-select-option>
+            <ion-select-option value="sekolah">Apa nama SD pertama Anda?</ion-select-option>
+          </ion-select>
+        </ion-item>
+        
+        <ion-item lines="none" class="custom-input ion-margin-top">
+          <ion-icon name="key-outline" slot="start"></ion-icon>
+          <ion-input type="text" placeholder="Jawaban Anda" [(ngModel)]="jawabanKeamanan"></ion-input>
+        </ion-item>
+      <ion-button expand="block" shape="round" (click)="register()">Daftar Sekarang</ion-button>
+    </div>
+  </div>
+</ion-content>
+

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Daily Wirid &amp; Kalkulator Haid</string>
+    <string name="title_activity_main">Daily Wirid &amp; Kalkulator Haid</string>
+    <string name="package_name">com.dailywirid.app</string>
+    <string name="custom_url_scheme">com.dailywirid.app</string>
+</resources>

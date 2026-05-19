@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Tasbih</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab-button (click)="toggleMute()" color="light">
+    <ion-icon [name]="isMuted ? 'volume-mute' : 'volume-high'"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
+
+<ion-header [translucent]="true">
+  <ion-toolbar [color]="mode === 'istiqomah' ? 'success' : 'primary'">
+    <ion-buttons slot="start">
+      <ion-button (click)="goToHome()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ mode === 'istiqomah' ? 'Target Istiqomah' : 'Tasbih Digital' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding ion-text-center">
+  <div class="tasbih-container">
+
+    <div class="target-card glass-card" *ngIf="mode === 'istiqomah'">
+      <h3>{{ targetNama }}</h3>
+      <p>Target Hari Ini: <b>{{ targetJumlah }}</b></p>
+
+      <div class="progress-section">
+        <ion-progress-bar [value]="count / targetJumlah" color="success"></ion-progress-bar>
+        <p class="percentage">{{ (count / targetJumlah * 100) | number:'1.0-0' }}%</p>
+      </div>
+
+      <ion-badge color="light" *ngIf="count >= targetJumlah">
+        <ion-icon name="checkmark-done-circle" style="color: green;"></ion-icon>
+        <span style="color: green;"> Target Tercapai</span>
+      </ion-badge>
+    </div>
+
+    <div class="target-card glass-card" *ngIf="mode === 'biasa'">
+
+    </div>
+
+    <div class="counter-display" (click)="tambahHitungan()"
+      [style.--background]="mode === 'istiqomah' ? 'var(--ion-color-success)' : 'var(--ion-color-primary)'">
+      <h1 class="main-number">{{ count }}</h1>
+      <p>Ketuk Layar</p>
+    </div>
+
+    <div class="button-group">
+      <ion-button fill="clear" color="medium" (click)="resetHitungan()">
+        <ion-icon name="refresh-outline" slot="start"></ion-icon>
+        Reset Hitungan
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

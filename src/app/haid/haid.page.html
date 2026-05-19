@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Haid</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Kalkulator Haid & Suci</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Input Riwayat Darah</ion-card-title>
+      <ion-card-subtitle>Berdasarkan Standar Fiqih 15 Hari</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-label position="stacked">Hari ke-1 Keluar Darah (Haid 1)</ion-label>
+        <ion-input type="date" [(ngModel)]="tglMulai"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">Tanggal Darah Berhenti (Optional)</ion-label>
+        <ion-input type="date" [(ngModel)]="tglSuci"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label position="stacked">Darah Keluar Lagi Tanggal</ion-label>
+        <ion-input type="date" [(ngModel)]="tglKeluarLagi"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="danger" class="ion-margin-top" (click)="cekHukumDarah()">
+        <ion-icon name="analytics-outline" slot="start"></ion-icon>
+        Analisis Status Hukum
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="isHitung"
+    [color]="hasilHukum === 'MASIH HAID' ? 'danger' : (hasilHukum === 'HAID BARU' ? 'success' : 'warning')">
+    <ion-card-content class="ion-text-center">
+      <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.8em; margin-bottom: 5px;">Hasil Analisis:
+      </p>
+      <h1 style="font-weight: 900; margin: 0;">{{ hasilHukum }}</h1>
+
+      <div style="height: 1px; background: rgba(255,255,255,0.3); margin: 15px 0;"></div>
+
+      <p style="text-align: justify; line-height: 1.4; font-size: 0.95em;">
+        {{ penjelasan }}
+      </p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
